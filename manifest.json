@@ -1,0 +1,1 @@
+{"name": "FamyWall", "short_name": "FamyWall", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#1c2539", "theme_color": "#1c2539", "lang": "de", "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any maskable"}]}
