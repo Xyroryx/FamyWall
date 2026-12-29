@@ -50,6 +50,12 @@ window.FWX={remote:true,cloud:true,app:false,
  http:u=>fetch(u).then(async r=>({status:r.status,body:await r.text()})).catch(()=>({status:0,body:''})),photo:async()=>'',get:()=>'',set(){},
  calDo:async()=>'Das geht nur am Tablet.',email:()=>C.email(),leave:()=>bye()};
 }
+
+/* Neue Fassung von selbst holen: beim Zurückkommen und alle 15 Minuten, nie mitten in einer Eingabe */
+{const V=document.querySelector('meta[name=fwv]')?.content||'';let at=Date.now();
+const look=async()=>{if(!V||document.hidden||Date.now()-at<20000)return;at=Date.now();try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===V)return;
+ if(document.querySelector('dialog[open]')||document.querySelector('#fwlogin')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))return;let t='';try{t=sessionStorage.getItem('fw-v')||'';sessionStorage.setItem('fw-v',v)}catch{}if(t!==v){await fetch('index.html',{cache:'reload'}).catch(()=>{});await fetch('./',{cache:'reload'}).catch(()=>{});location.reload()}}catch{}};
+document.addEventListener('visibilitychange',look);addEventListener('pageshow',look);setInterval(look,9e5)}
 /* Gemeinsam für Tablet und Handy: Anfragen an Claude mit eigenem Schlüssel */
 {
 const K=window.FWK;
